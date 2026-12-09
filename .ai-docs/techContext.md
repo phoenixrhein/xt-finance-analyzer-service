@@ -23,6 +23,7 @@
 * Aktuell eingesetzte Version: Laravel 11
 * PHP-Anforderung des Projekts: `^8.2`
 * Die Anwendung ist als CLI-Anwendung ausgelegt.
+* `FIN_DEMO_MODE` steuert die standardmäßige Maskierung von Geldbeträgen in CLI-Ausgaben; `false` ist der Standard, `true` aktiviert den Demomodus. Die Command-Option `--demo` aktiviert ihn zusätzlich für einen einzelnen Aufruf.
 
 
 ## Datenbank

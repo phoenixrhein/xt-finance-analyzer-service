@@ -2,6 +2,8 @@
 
 namespace de\xovatec\financeAnalyzer\Traits\Console;
 
+use de\xovatec\financeAnalyzer\Services\Console\DemoModeService;
+
 /**
  * Provides currency formatting functionality for console output.
  * Formats numeric amounts to localized currency strings based on configuration.
@@ -45,6 +47,10 @@ trait CurrencyFormatterTrait
      */
     protected function formatAmount(float $amount): string
     {
+        if (app(DemoModeService::class)->isEnabled()) {
+            return '###,## €';
+        }
+
         if ($amount === 0.0) {
             return '0 €';
         }

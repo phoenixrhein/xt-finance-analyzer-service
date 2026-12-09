@@ -79,6 +79,10 @@ Sie stellt unter anderem gemeinsame CLI-Funktionalität bereit und übernimmt di
 
 Der eigentliche Command-Ablauf wird über `handle()` und die vorgesehenen Verarbeitungsmethoden bzw. `__invoke()` ausgeführt.
 
+Die Basisklasse ergänzt die Option `--demo` für alle von ihr abgeleiteten Commands und übergibt deren Wert vor der Verarbeitung an den Singleton `DemoModeService`. Dieser berücksichtigt zusätzlich die Umgebungsvariable `FIN_DEMO_MODE`.
+
+`CurrencyFormatterTrait` verwendet den `DemoModeService`, um Geldbeträge unmittelbar vor der CLI-Darstellung durch `###,## €` zu ersetzen. Direkte Geldbetragsformatierungen in `TransactionList` und `SplitUpsert` berücksichtigen denselben Modus.
+
 
 ## Services
 
@@ -120,6 +124,7 @@ Beispiele:
 * `SelectTargetPeriodAction`
 * `ConsoleOutput`
 * `NullOutput`
+* `DemoModeService`
 * `ReportConfiguratorWizard`
 * `ReportPresenter`
 * `ReportDataProcessor`

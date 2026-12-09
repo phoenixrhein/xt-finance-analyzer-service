@@ -274,7 +274,9 @@ class TransactionList extends FinCommand
         foreach (Arr::pluck($transactions->get()->toArray(), 'amount') as $amount) {
             $sum = round($sum + $amount, 2);
         }
-        $totalAmount = number_format($sum, 2, ',', '');
+        $totalAmount = $this->isDemoMode()
+            ? '###,## €'
+            : number_format($sum, 2, ',', '');
         $this->info(
             __('cli.base.count') . ': ' . count($transactions->get()->toArray())
                 . ' / ' . __('cli.base.amount') . ': ' . $totalAmount

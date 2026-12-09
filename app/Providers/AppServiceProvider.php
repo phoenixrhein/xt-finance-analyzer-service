@@ -5,6 +5,7 @@ namespace de\xovatec\financeAnalyzer\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Contracts\Foundation\Application;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use de\xovatec\financeAnalyzer\Services\Console\DemoModeService;
 use de\xovatec\financeAnalyzer\Services\Console\Output\NullOutput;
 use de\xovatec\financeAnalyzer\Services\Console\Output\ConsoleOutput;
 use de\xovatec\financeAnalyzer\Services\Import\Progress\NullProgressDisplay;
@@ -22,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->singleton(DemoModeService::class);
+
         $this->app->singleton(
             \Illuminate\Contracts\Debug\ExceptionHandler::class,
             \de\xovatec\financeAnalyzer\Exceptions\Handler::class
