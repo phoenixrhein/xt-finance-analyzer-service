@@ -87,19 +87,22 @@ class SplitUpsert extends FinCommand implements ProvidesAccountListQueryInterfac
             $valid = true;
             $transaction = $this->inputTransaction($splitEntry, $bankAccount, $isAdd);
             $totalSplittedAmount = TransactionSplit::where('transaction_id', $transaction->id)->sum('amount');
+            $demoMode = $this->isDemoMode();
 
-            $rest = number_format(
-                (abs($transaction->amount) - ($isAdd ?
-                    $totalSplittedAmount :
-                    ($totalSplittedAmount - $splitEntry->amount
-                ))),
-                2,
-                ',',
-                ''
-            );
+            $rest = $demoMode
+                ? '###,## €'
+                : number_format(
+                    (abs($transaction->amount) - ($isAdd ?
+                        $totalSplittedAmount :
+                        ($totalSplittedAmount - $splitEntry->amount
+                    ))),
+                    2,
+                    ',',
+                    ''
+                );
             $this->info(__(
                 'cli.transaction_split.upsert.available_remaining_amount',
-                ['rest' => $rest . ' ' . $transaction->currency]
+                ['rest' => $demoMode ? $rest : $rest . ' ' . $transaction->currency]
             ));
 
             $splitEntry->amount = $this->inputAmount($transaction, $totalSplittedAmount, $splitEntry->amount, $isAdd);

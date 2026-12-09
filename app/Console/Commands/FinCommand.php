@@ -4,6 +4,7 @@ namespace de\xovatec\financeAnalyzer\Console\Commands;
 
 use Illuminate\Support\Str;
 use Illuminate\Console\Command;
+use de\xovatec\financeAnalyzer\Services\Console\DemoModeService;
 use de\xovatec\financeAnalyzer\Traits\Command\View\BaseView;
 use de\xovatec\financeAnalyzer\Traits\Command\DateRangeParameter;
 use de\xovatec\financeAnalyzer\Traits\Command\View\TableConsolePagination;
@@ -34,6 +35,10 @@ abstract class FinCommand extends Command
             $this->description = app()->bound('translator') ? __($this->description) : $this->description;
         }
 
+        if (!Str::contains($this->signature, '{--demo')) {
+            $this->signature .= ' {--demo : Mask monetary output for this command}';
+        }
+
         parent::__construct();
     }
 
@@ -62,6 +67,7 @@ abstract class FinCommand extends Command
      */
     final public function handle(): int
     {
+        app(DemoModeService::class)->setDemoFlag((bool) $this->option('demo'));
         $this->header();
         if (method_exists($this, 'init')) {
             $this->laravel->call([$this, 'init']);
@@ -70,5 +76,10 @@ abstract class FinCommand extends Command
         $returnValue = (int) $this->laravel->call([$this, $method]);
         $this->emptyLn();
         return $returnValue;
+    }
+
+    protected function isDemoMode(): bool
+    {
+        return app(DemoModeService::class)->isEnabled();
     }
 }
